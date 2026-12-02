@@ -1,0 +1,94 @@
+{
+  "platform": "pi",
+  "model_type": "cnn1d",
+  "display_name": "Model 2 \u2014 1D Convolutional Network",
+  "short_name": "1D-CNN",
+  "in_features": 20,
+  "num_params": 33025,
+  "best_hparams": {
+    "hidden_dim": 96,
+    "dropout": 0.25,
+    "lr": 0.0008,
+    "weight_decay": 0.0005
+  },
+  "best_val_loss": 0.21786,
+  "best_val_acc": 0.94559,
+  "train_seconds": 47.0,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "train_loss": [
+      0.62649,
+      0.35397,
+      0.25312,
+      0.21437,
+      0.19777
+    ],
+    "val_loss": [
+      0.49928,
+      0.33968,
+      0.2421,
+      0.22134,
+      0.21786
+    ],
+    "train_acc": [
+      0.78688,
+      0.90261,
+      0.93023,
+      0.94118,
+      0.94797
+    ],
+    "val_acc": [
+      0.87618,
+      0.92171,
+      0.94448,
+      0.94725,
+      0.94559
+    ]
+  },
+  "tuning_trials": [
+    {
+      "trial": 1,
+      "total_trials": 3,
+      "hparams": {
+        "hidden_dim": 32,
+        "dropout": 0.15,
+        "lr": 0.0015,
+        "weight_decay": 0.0001
+      },
+      "best_val_loss": 0.56746,
+      "best_val_acc": 0.83898
+    },
+    {
+      "trial": 2,
+      "total_trials": 3,
+      "hparams": {
+        "hidden_dim": 64,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "best_val_loss": 0.57511,
+      "best_val_acc": 0.82954
+    },
+    {
+      "trial": 3,
+      "total_trials": 3,
+      "hparams": {
+        "hidden_dim": 96,
+        "dropout": 0.25,
+        "lr": 0.0008,
+        "weight_decay": 0.0005
+      },
+      "best_val_loss": 0.51613,
+      "best_val_acc": 0.85897
+    }
+  ],
+  "checkpoint_path": "C:\\Users\\DZ Laptops\\Desktop\\DL\\saved_models\\pi_cnn1d.pt",
+  "status": "trained"
+}

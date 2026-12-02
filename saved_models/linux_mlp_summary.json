@@ -1,0 +1,82 @@
+{
+  "platform": "linux",
+  "model_type": "mlp",
+  "display_name": "Model 1 \u2014 MLP (Fully Connected)",
+  "short_name": "MLP",
+  "in_features": 46,
+  "num_params": 14721,
+  "best_hparams": {
+    "hidden_dim": 128,
+    "dropout": 0.25,
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "best_val_loss": 0.0761,
+  "best_val_acc": 0.98723,
+  "train_seconds": 1.12,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "train_loss": [
+      0.45633,
+      0.18576,
+      0.11738,
+      0.09903,
+      0.08829
+    ],
+    "val_loss": [
+      0.27818,
+      0.13742,
+      0.093,
+      0.07966,
+      0.0761
+    ],
+    "train_acc": [
+      0.89654,
+      0.97083,
+      0.98119,
+      0.98095,
+      0.9844
+    ],
+    "val_acc": [
+      0.9317,
+      0.97668,
+      0.98334,
+      0.98501,
+      0.98723
+    ]
+  },
+  "tuning_trials": [
+    {
+      "trial": 1,
+      "total_trials": 2,
+      "hparams": {
+        "hidden_dim": 64,
+        "dropout": 0.2,
+        "lr": 0.0015,
+        "weight_decay": 0.0001
+      },
+      "best_val_loss": 0.6767,
+      "best_val_acc": 0.87562
+    },
+    {
+      "trial": 2,
+      "total_trials": 2,
+      "hparams": {
+        "hidden_dim": 128,
+        "dropout": 0.25,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "best_val_loss": 0.58599,
+      "best_val_acc": 0.90783
+    }
+  ],
+  "checkpoint_path": "C:\\Users\\DZ Laptops\\Desktop\\DL\\saved_models\\linux_mlp.pt",
+  "status": "trained"
+}

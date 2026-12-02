@@ -1,0 +1,102 @@
+{
+  "platform": "linux",
+  "model_type": "attention",
+  "display_name": "Model 3 \u2014 Self-Attention Network",
+  "short_name": "Self-Attention",
+  "in_features": 46,
+  "num_params": 6385,
+  "best_hparams": {
+    "hidden_dim": 24,
+    "dropout": 0.1,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "nhead": 4,
+    "num_layers": 1
+  },
+  "best_val_loss": 0.32535,
+  "best_val_acc": 0.8945,
+  "train_seconds": 20.76,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "train_loss": [
+      0.85435,
+      0.67847,
+      0.51422,
+      0.4119,
+      0.35334
+    ],
+    "val_loss": [
+      0.73608,
+      0.58963,
+      0.45579,
+      0.3532,
+      0.32535
+    ],
+    "train_acc": [
+      0.7052,
+      0.80545,
+      0.83343,
+      0.8501,
+      0.88213
+    ],
+    "val_acc": [
+      0.77679,
+      0.8251,
+      0.794,
+      0.88562,
+      0.8945
+    ]
+  },
+  "tuning_trials": [
+    {
+      "trial": 1,
+      "total_trials": 3,
+      "hparams": {
+        "hidden_dim": 24,
+        "dropout": 0.1,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "nhead": 4,
+        "num_layers": 1
+      },
+      "best_val_loss": 0.71314,
+      "best_val_acc": 0.81732
+    },
+    {
+      "trial": 2,
+      "total_trials": 3,
+      "hparams": {
+        "hidden_dim": 32,
+        "dropout": 0.15,
+        "lr": 0.0015,
+        "weight_decay": 0.0001,
+        "nhead": 4,
+        "num_layers": 1
+      },
+      "best_val_loss": 0.70515,
+      "best_val_acc": 0.80455
+    },
+    {
+      "trial": 3,
+      "total_trials": 3,
+      "hparams": {
+        "hidden_dim": 48,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.0005,
+        "nhead": 4,
+        "num_layers": 2
+      },
+      "best_val_loss": 0.65811,
+      "best_val_acc": 0.78734
+    }
+  ],
+  "checkpoint_path": "C:\\Users\\DZ Laptops\\Desktop\\DL\\saved_models\\linux_attention.pt",
+  "status": "trained"
+}

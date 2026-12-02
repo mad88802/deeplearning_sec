@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetGuard AI — Scapy + PyTorch IDS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Animated Cyber-Network Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Glassmorphic Header + Pill Navigation -->
+    <header class="glass-header">
+      <div class="brand">
+        <div class="brand-icon">NG</div>
+        <div>
+          <div class="brand-title">NetGuard AI</div>
+          <div class="brand-sub">Scapy + PyTorch IDS · <span id="sidebar-hw-label">Detecting...</span></div>
+        </div>
+      </div>
+
+      <nav class="pill-nav" id="nav-list">
+        <button class="nav-pill active" data-tab="task1"><span>T1</span> Dataset</button>
+        <button class="nav-pill" data-tab="task2"><span>T2</span> Scapy Map</button>
+        <button class="nav-pill" data-tab="task3"><span>T3</span> Live Capture</button>
+        <button class="nav-pill" data-tab="task4"><span>T4</span> Prep</button>
+        <button class="nav-pill" data-tab="task5"><span>T5</span> Train</button>
+        <button class="nav-pill" data-tab="task6"><span>T6</span> Evaluate</button>
+      </nav>
+
+      <div class="header-kpis">
+        <div class="hud-chip"><small>Rows</small><strong id="kpi-dataset">—</strong></div>
+        <div class="hud-chip"><small>Lin / Pi</small><strong id="kpi-feats">—</strong></div>
+        <div class="hud-chip"><small>Flows</small><strong id="kpi-scapy">0</strong></div>
+        <div class="hud-chip"><small>Models</small><strong id="kpi-models">0 / 6</strong></div>
+      </div>
+    </header>
+
+    <main class="stage">
+
+      <!-- TASK 1: VISUAL DATASET EXPLORER -->
+      <section class="tab-panel active" id="tab-task1">
+        <div class="glass-card bar-row">
+          <div class="controls-left">
+            <label class="btn btn-ghost">
+              Upload CSV
+              <input type="file" id="csv-upload-input" accept=".csv" hidden />
+            </label>
+            <select id="regen-rows" class="input-glass">
+              <option value="6000">6k flows</option>
+              <option value="12000" selected>12k flows</option>
+              <option value="24000">24k flows</option>
+            </select>
+            <button class="btn btn-cyan" id="btn-regen-dataset">Generate Benchmark</button>
+          </div>
+          <div class="controls-right">
+            <span class="glow-badge badge-emerald" id="t1-source-badge">Loading...</span>
+            <button class="btn btn-ghost btn-sm" id="btn-t1-summary">Summary</button>
+            <button class="btn btn-ghost btn-sm" id="btn-t1-preview">Raw Rows</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="card-top">
+              <h3>Traffic Classes</h3>
+              <span class="glow-badge badge-cyan" id="t1-shape-badge">—</span>
+            </div>
+            <canvas id="chart-class-dist" height="220"></canvas>
+          </div>
+          <div class="glass-card">
+            <div class="card-top">
+              <h3>Feature Origins <span class="hint">(click slice to filter)</span></h3>
+              <span class="glow-badge badge-violet" id="t1-origin-active">All (79)</span>
+            </div>
+            <canvas id="chart-origin-donut" height="200"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-top">
+            <h3>79-Feature Interactive Explorer <span class="hint">(click any row for description & attack role)</span></h3>
+            <div class="controls-right">
+              <input type="text" id="t1-search" class="input-glass" placeholder="Search feature..." />
+              <select id="t1-origin-filter" class="input-glass">
+                <option value="all">All Origins</option>
+                <option value="Packet-level">Packet-level</option>
+                <option value="Flow-level">Flow-level</option>
+                <option value="Derived / Aggregated">Derived / Aggregated</option>
+                <option value="Ground-Truth Annotation">Target</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap scroll-tall">
+            <table class="data-table interactive-rows" id="t1-feature-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Feature</th>
+                  <th>Type</th>
+                  <th>Origin</th>
+                  <th>Range (Min → Max)</th>
+                  <th>Mean</th>
+                  <th>Quality</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASK 2: SCAPY FEASIBILITY MATRIX -->
+      <section class="tab-panel" id="tab-task2">
+        <div class="stats-4" id="t2-kpis"></div>
+
+        <div class="glass-card">
+          <div class="card-top">
+            <h3>Platform Feasibility Matrix <span class="hint">(click "Test Scapy" to dissect live packets)</span></h3>
+            <div class="controls-right">
+              <div class="seg-group" id="t2-seg">
+                <button class="seg active" data-flt="all">All (78)</button>
+                <button class="seg" data-flt="linux">Linux (46)</button>
+                <button class="seg" data-flt="pi">Pi (20)</button>
+                <button class="seg" data-flt="linux_only">Linux Only</button>
+                <button class="seg" data-flt="excluded">Excluded</button>
+              </div>
+              <input type="text" id="t2-search" class="input-glass" placeholder="Filter..." />
+              <button class="btn btn-ghost btn-sm" id="btn-t2-why">Justifications</button>
+            </div>
+          </div>
+          <div class="table-wrap scroll-tall">
+            <table class="data-table" id="t2-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Linux</th>
+                  <th>Pi</th>
+                  <th>Scapy Snippet</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASK 3: LIVE SCAPY EXTRACTOR -->
+      <section class="tab-panel" id="tab-task3">
+        <div class="glass-card bar-row">
+          <div class="controls-left">
+            <select id="t3-platform" class="input-glass">
+              <option value="auto">Auto-Detect Host</option>
+              <option value="linux">Linux Server (46f)</option>
+              <option value="pi">Raspberry Pi (20f)</option>
+            </select>
+            <select id="t3-mode" class="input-glass">
+              <option value="scapy_replay">Scapy Packet Craft & Dissect</option>
+              <option value="live_sniff">Live NIC Sniff (Root/Npcap)</option>
+            </select>
+          </div>
+          <div class="controls-right">
+            <button class="btn btn-emerald" id="btn-t3-start">Start</button>
+            <button class="btn btn-rose" id="btn-t3-stop">Stop</button>
+            <button class="btn btn-ghost" id="btn-t3-clear">Clear</button>
+            <a class="btn btn-cyan" id="btn-t3-download" href="/api/task3/download">CSV</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="stats-2">
+            <div class="glass-card kpi-mini">
+              <small>Status</small>
+              <strong id="t3-status-text">Stopped</strong>
+            </div>
+            <div class="glass-card kpi-mini">
+              <small>Packets</small>
+              <strong id="t3-packets">0</strong>
+            </div>
+            <div class="glass-card kpi-mini">
+              <small>CSV Flows</small>
+              <strong id="t3-flows">0</strong>
+            </div>
+            <div class="glass-card kpi-mini">
+              <small>Host</small>
+              <strong id="t3-hw-text" class="small-mono">—</strong>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="card-top">
+              <h3>Live Packet Pulse</h3>
+              <span class="glow-badge badge-cyan" id="t3-csv-path">CSV: 0 rows</span>
+            </div>
+            <canvas id="chart-t3-spark" height="92"></canvas>
+          </div>
+        </div>
+
+        <div id="t3-error-banner" class="alert-banner hidden"></div>
+
+        <div class="glass-card">
+          <div class="card-top">
+            <h3>Live Dissected Flows <span class="hint">(click row to inspect full feature vector)</span></h3>
+          </div>
+          <div class="table-wrap scroll-tall">
+            <table class="data-table interactive-rows" id="t3-stream-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>5-Tuple / Flow</th>
+                  <th>Profile</th>
+                  <th>Key Features</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASK 4: PLATFORM-SPECIFIC DATASETS -->
+      <section class="tab-panel" id="tab-task4">
+        <div class="glass-card bar-row">
+          <div class="controls-left">
+            <select id="t4-scaler" class="input-glass">
+              <option value="standard">StandardScaler</option>
+              <option value="robust">RobustScaler</option>
+            </select>
+            <select id="t4-imbalance" class="input-glass">
+              <option value="class_weight">Class Weights</option>
+              <option value="oversample_minority">Train Oversampling</option>
+            </select>
+          </div>
+          <button class="btn btn-cyan" id="btn-t4-prepare">Rebuild Sub-Datasets</button>
+        </div>
+
+        <div class="pipeline-strip">
+          <span class="pipe-node">79 Raw Cols</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node">Platform Subset</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node">Inf → Median</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node">70 / 15 / 15 Split</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node">Scale & Balance</span>
+        </div>
+
+        <div class="grid-2" id="t4-platform-cards"></div>
+      </section>
+
+      <!-- TASK 5: PYTORCH TRAINING -->
+      <section class="tab-panel" id="tab-task5">
+        <div class="glass-card bar-row">
+          <div class="controls-left wrap">
+            <label class="pill-chk"><input type="checkbox" name="t5-platform" value="linux" checked /><span>Linux</span></label>
+            <label class="pill-chk"><input type="checkbox" name="t5-platform" value="pi" checked /><span>Pi</span></label>
+            <span class="divider"></span>
+            <label class="pill-chk"><input type="checkbox" name="t5-model" value="mlp" checked /><span>MLP</span></label>
+            <label class="pill-chk"><input type="checkbox" name="t5-model" value="cnn1d" checked /><span>1D-CNN</span></label>
+            <label class="pill-chk"><input type="checkbox" name="t5-model" value="attention" checked /><span>Attention</span></label>
+            <span class="divider"></span>
+            <label class="slider-lbl">Epochs <strong id="t5-ep-val">10</strong>
+              <input type="range" id="t5-epochs" min="3" max="25" value="10" />
+            </label>
+            <select id="t5-batch" class="input-glass">
+              <option value="128">128</option>
+              <option value="256" selected>256</option>
+              <option value="512">512</option>
+            </select>
+            <label class="pill-chk"><input type="checkbox" id="t5-tuning" checked /><span>Auto-Tune</span></label>
+          </div>
+          <div class="controls-right">
+            <button class="btn btn-emerald" id="btn-t5-train">Train & Tune</button>
+            <button class="btn btn-rose" id="btn-t5-stop">Stop</button>
+          </div>
+        </div>
+
+        <div class="glass-card progress-slim">
+          <div class="card-top">
+            <span id="t5-progress-label">Ready</span>
+            <strong id="t5-progress-count">0 / 6</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="t5-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="grid-3" id="t5-models-grid"></div>
+      </section>
+
+      <!-- TASK 6: EVALUATION & COMPARISON -->
+      <section class="tab-panel" id="tab-task6">
+        <div class="glass-card bar-row">
+          <div class="controls-left" id="t6-winners-inline"></div>
+          <div class="controls-right">
+            <button class="btn btn-ghost btn-sm" id="btn-t6-insights">Trade-off Insights</button>
+            <button class="btn btn-cyan" id="btn-t6-evaluate">Re-Evaluate All 6</button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-top">
+            <h3>6-Model Held-Out Benchmark <span class="hint">(click headers to sort)</span></h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table sortable" id="t6-metrics-table">
+              <thead>
+                <tr>
+                  <th data-sort="platform_label">Platform</th>
+                  <th data-sort="model_name">Model</th>
+                  <th data-sort="accuracy">Acc</th>
+                  <th data-sort="precision">Prec</th>
+                  <th data-sort="recall">Rec</th>
+                  <th data-sort="f1_score">F1</th>
+                  <th data-sort="roc_auc">AUC</th>
+                  <th data-sort="inference_ms">Latency</th>
+                  <th data-sort="disk_size_kb">Disk</th>
+                  <th data-sort="memory_kb">RAM</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="card-top"><h3>F1 vs Latency</h3></div>
+            <canvas id="chart-t6-tradeoff" height="235"></canvas>
+          </div>
+          <div class="glass-card">
+            <div class="card-top"><h3>ROC Curves</h3></div>
+            <canvas id="chart-t6-roc" height="235"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-top"><h3>Confusion Matrices</h3></div>
+          <div class="grid-3" id="t6-cm-grid"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Interactive Inspector Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="glass-card modal-card">
+      <div class="card-top">
+        <h3 id="modal-title">Inspector</h3>
+        <button class="btn btn-ghost btn-sm" id="modal-close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/bg.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "platform": "pi",
+  "model_type": "mlp",
+  "display_name": "Model 1 \u2014 MLP (Fully Connected)",
+  "short_name": "MLP",
+  "in_features": 20,
+  "num_params": 39169,
+  "best_hparams": {
+    "hidden_dim": 256,
+    "dropout": 0.3,
+    "lr": 0.0008,
+    "weight_decay": 0.0005
+  },
+  "best_val_loss": 0.10458,
+  "best_val_acc": 0.97335,
+  "train_seconds": 2.12,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "train_loss": [
+      0.46016,
+      0.20503,
+      0.14392,
+      0.11978,
+      0.1104
+    ],
+    "val_loss": [
+      0.2983,
+      0.16249,
+      0.1199,
+      0.11045,
+      0.10458
+    ],
+    "train_acc": [
+      0.8457,
+      0.94904,
+      0.96607,
+      0.97131,
+      0.9744
+    ],
+    "val_acc": [
+      0.89617,
+      0.9578,
+      0.97113,
+      0.97002,
+      0.97335
+    ]
+  },
+  "tuning_trials": [
+    {
+      "trial": 1,
+      "total_trials": 3,
+      "hparams": {
+        "hidden_dim": 64,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "best_val_loss": 0.47057,
+      "best_val_acc": 0.85675
+    },
+    {
+      "trial": 2,
+      "total_trials": 3,
+      "hparams": {
+        "hidden_dim": 128,
+        "dropout": 0.25,
+        "lr": 0.0015,
+        "weight_decay": 0.0001
+      },
+      "best_val_loss": 0.28125,
+      "best_val_acc": 0.91838
+    },
+    {
+      "trial": 3,
+      "total_trials": 3,
+      "hparams": {
+        "hidden_dim": 256,
+        "dropout": 0.3,
+        "lr": 0.0008,
+        "weight_decay": 0.0005
+      },
+      "best_val_loss": 0.25328,
+      "best_val_acc": 0.93559
+    }
+  ],
+  "checkpoint_path": "C:\\Users\\DZ Laptops\\Desktop\\DL\\saved_models\\pi_mlp.pt",
+  "status": "trained"
+}

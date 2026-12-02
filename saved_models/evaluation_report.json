@@ -1,0 +1,1271 @@
+{
+  "results": [
+    {
+      "key": "linux_mlp",
+      "platform": "linux",
+      "platform_label": "Linux Server",
+      "model_type": "mlp",
+      "model_name": "MLP",
+      "in_features": 46,
+      "num_params": 14721,
+      "accuracy": 99.0,
+      "precision": 97.13,
+      "recall": 99.83,
+      "f1_score": 98.46,
+      "roc_auc": 99.98,
+      "confusion_matrix": {
+        "tn": 1207,
+        "fp": 17,
+        "fn": 1,
+        "tp": 575
+      },
+      "inference_ms": 0.3735,
+      "disk_size_kb": 65.24,
+      "memory_kb": 60.67,
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.0017
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.1007
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.1042
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.6701
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.6736
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.8976
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.8976
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.9653
+        },
+        {
+          "fpr": 0.0025,
+          "tpr": 0.9653
+        },
+        {
+          "fpr": 0.0025,
+          "tpr": 0.9896
+        },
+        {
+          "fpr": 0.0057,
+          "tpr": 0.9896
+        },
+        {
+          "fpr": 0.0057,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 0.0098,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 0.0098,
+          "tpr": 0.9965
+        },
+        {
+          "fpr": 0.0123,
+          "tpr": 0.9965
+        },
+        {
+          "fpr": 0.0123,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 0.018,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 0.018,
+          "tpr": 1.0
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "test_samples": 1800
+    },
+    {
+      "key": "linux_cnn1d",
+      "platform": "linux",
+      "platform_label": "Linux Server",
+      "model_type": "cnn1d",
+      "model_name": "1D-CNN",
+      "in_features": 46,
+      "num_params": 33025,
+      "accuracy": 96.28,
+      "precision": 92.21,
+      "recall": 96.53,
+      "f1_score": 94.32,
+      "roc_auc": 99.48,
+      "confusion_matrix": {
+        "tn": 1177,
+        "fp": 47,
+        "fn": 20,
+        "tp": 556
+      },
+      "inference_ms": 1.118,
+      "disk_size_kb": 137.58,
+      "memory_kb": 132.09,
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.0243
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.1163
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.5052
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.6337
+        },
+        {
+          "fpr": 0.0033,
+          "tpr": 0.7309
+        },
+        {
+          "fpr": 0.0041,
+          "tpr": 0.8333
+        },
+        {
+          "fpr": 0.0065,
+          "tpr": 0.8351
+        },
+        {
+          "fpr": 0.0074,
+          "tpr": 0.8576
+        },
+        {
+          "fpr": 0.009,
+          "tpr": 0.8767
+        },
+        {
+          "fpr": 0.0098,
+          "tpr": 0.8941
+        },
+        {
+          "fpr": 0.0123,
+          "tpr": 0.9028
+        },
+        {
+          "fpr": 0.0131,
+          "tpr": 0.9184
+        },
+        {
+          "fpr": 0.0155,
+          "tpr": 0.9271
+        },
+        {
+          "fpr": 0.0163,
+          "tpr": 0.9358
+        },
+        {
+          "fpr": 0.0196,
+          "tpr": 0.9375
+        },
+        {
+          "fpr": 0.0204,
+          "tpr": 0.9497
+        },
+        {
+          "fpr": 0.0221,
+          "tpr": 0.9531
+        },
+        {
+          "fpr": 0.0253,
+          "tpr": 0.9618
+        },
+        {
+          "fpr": 0.0335,
+          "tpr": 0.9635
+        },
+        {
+          "fpr": 0.0392,
+          "tpr": 0.967
+        },
+        {
+          "fpr": 0.0417,
+          "tpr": 0.9705
+        },
+        {
+          "fpr": 0.0458,
+          "tpr": 0.9757
+        },
+        {
+          "fpr": 0.049,
+          "tpr": 0.9774
+        },
+        {
+          "fpr": 0.0531,
+          "tpr": 0.9844
+        },
+        {
+          "fpr": 0.0792,
+          "tpr": 0.9878
+        },
+        {
+          "fpr": 0.0809,
+          "tpr": 0.9913
+        },
+        {
+          "fpr": 0.1209,
+          "tpr": 0.9931
+        },
+        {
+          "fpr": 0.1217,
+          "tpr": 0.9965
+        },
+        {
+          "fpr": 0.3023,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "test_samples": 1800
+    },
+    {
+      "key": "linux_attention",
+      "platform": "linux",
+      "platform_label": "Linux Server",
+      "model_type": "attention",
+      "model_name": "Self-Attention",
+      "in_features": 46,
+      "num_params": 6385,
+      "accuracy": 89.39,
+      "precision": 78.35,
+      "recall": 92.36,
+      "f1_score": 84.78,
+      "roc_auc": 97.25,
+      "confusion_matrix": {
+        "tn": 1077,
+        "fp": 147,
+        "fn": 44,
+        "tp": 532
+      },
+      "inference_ms": 0.5694,
+      "disk_size_kb": 33.0,
+      "memory_kb": 28.75,
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.4115
+        },
+        {
+          "fpr": 0.0033,
+          "tpr": 0.5885
+        },
+        {
+          "fpr": 0.0065,
+          "tpr": 0.6076
+        },
+        {
+          "fpr": 0.0114,
+          "tpr": 0.6215
+        },
+        {
+          "fpr": 0.0155,
+          "tpr": 0.6545
+        },
+        {
+          "fpr": 0.018,
+          "tpr": 0.6875
+        },
+        {
+          "fpr": 0.0221,
+          "tpr": 0.7014
+        },
+        {
+          "fpr": 0.0245,
+          "tpr": 0.7465
+        },
+        {
+          "fpr": 0.0286,
+          "tpr": 0.776
+        },
+        {
+          "fpr": 0.0327,
+          "tpr": 0.8229
+        },
+        {
+          "fpr": 0.04,
+          "tpr": 0.8438
+        },
+        {
+          "fpr": 0.049,
+          "tpr": 0.8559
+        },
+        {
+          "fpr": 0.0572,
+          "tpr": 0.8628
+        },
+        {
+          "fpr": 0.0637,
+          "tpr": 0.8698
+        },
+        {
+          "fpr": 0.0817,
+          "tpr": 0.8785
+        },
+        {
+          "fpr": 0.0882,
+          "tpr": 0.8854
+        },
+        {
+          "fpr": 0.098,
+          "tpr": 0.8924
+        },
+        {
+          "fpr": 0.1054,
+          "tpr": 0.9028
+        },
+        {
+          "fpr": 0.1127,
+          "tpr": 0.9115
+        },
+        {
+          "fpr": 0.1152,
+          "tpr": 0.9201
+        },
+        {
+          "fpr": 0.125,
+          "tpr": 0.9253
+        },
+        {
+          "fpr": 0.1307,
+          "tpr": 0.9358
+        },
+        {
+          "fpr": 0.1487,
+          "tpr": 0.941
+        },
+        {
+          "fpr": 0.1569,
+          "tpr": 0.9514
+        },
+        {
+          "fpr": 0.1683,
+          "tpr": 0.9566
+        },
+        {
+          "fpr": 0.1781,
+          "tpr": 0.9635
+        },
+        {
+          "fpr": 0.1879,
+          "tpr": 0.9688
+        },
+        {
+          "fpr": 0.2018,
+          "tpr": 0.9757
+        },
+        {
+          "fpr": 0.2418,
+          "tpr": 0.9809
+        },
+        {
+          "fpr": 0.2639,
+          "tpr": 0.9896
+        },
+        {
+          "fpr": 0.3333,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "test_samples": 1800
+    },
+    {
+      "key": "pi_mlp",
+      "platform": "pi",
+      "platform_label": "Raspberry Pi",
+      "model_type": "mlp",
+      "model_name": "MLP",
+      "in_features": 20,
+      "num_params": 39169,
+      "accuracy": 98.17,
+      "precision": 94.88,
+      "recall": 99.65,
+      "f1_score": 97.21,
+      "roc_auc": 99.89,
+      "confusion_matrix": {
+        "tn": 1193,
+        "fp": 31,
+        "fn": 2,
+        "tp": 574
+      },
+      "inference_ms": 0.2025,
+      "disk_size_kb": 161.28,
+      "memory_kb": 157.67,
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.0017
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.0295
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.033
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.7674
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.7674
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.7726
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.7726
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.8542
+        },
+        {
+          "fpr": 0.0025,
+          "tpr": 0.8542
+        },
+        {
+          "fpr": 0.0025,
+          "tpr": 0.8681
+        },
+        {
+          "fpr": 0.0033,
+          "tpr": 0.8681
+        },
+        {
+          "fpr": 0.0033,
+          "tpr": 0.8872
+        },
+        {
+          "fpr": 0.0041,
+          "tpr": 0.8872
+        },
+        {
+          "fpr": 0.0041,
+          "tpr": 0.9184
+        },
+        {
+          "fpr": 0.0057,
+          "tpr": 0.9184
+        },
+        {
+          "fpr": 0.0057,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.0065,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.0065,
+          "tpr": 0.9497
+        },
+        {
+          "fpr": 0.0074,
+          "tpr": 0.9497
+        },
+        {
+          "fpr": 0.0074,
+          "tpr": 0.9618
+        },
+        {
+          "fpr": 0.0082,
+          "tpr": 0.9618
+        },
+        {
+          "fpr": 0.0082,
+          "tpr": 0.9809
+        },
+        {
+          "fpr": 0.0106,
+          "tpr": 0.9809
+        },
+        {
+          "fpr": 0.0106,
+          "tpr": 0.9826
+        },
+        {
+          "fpr": 0.0131,
+          "tpr": 0.9826
+        },
+        {
+          "fpr": 0.0131,
+          "tpr": 0.9861
+        },
+        {
+          "fpr": 0.0139,
+          "tpr": 0.9861
+        },
+        {
+          "fpr": 0.0139,
+          "tpr": 0.9878
+        },
+        {
+          "fpr": 0.0163,
+          "tpr": 0.9878
+        },
+        {
+          "fpr": 0.0163,
+          "tpr": 0.9913
+        },
+        {
+          "fpr": 0.0172,
+          "tpr": 0.9913
+        },
+        {
+          "fpr": 0.0172,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 0.0188,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 0.0188,
+          "tpr": 0.9965
+        },
+        {
+          "fpr": 0.0261,
+          "tpr": 0.9965
+        },
+        {
+          "fpr": 0.0261,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 0.0327,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 0.0327,
+          "tpr": 1.0
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "test_samples": 1800
+    },
+    {
+      "key": "pi_cnn1d",
+      "platform": "pi",
+      "platform_label": "Raspberry Pi",
+      "model_type": "cnn1d",
+      "model_name": "1D-CNN",
+      "in_features": 20,
+      "num_params": 33025,
+      "accuracy": 95.28,
+      "precision": 89.53,
+      "recall": 96.53,
+      "f1_score": 92.9,
+      "roc_auc": 99.09,
+      "confusion_matrix": {
+        "tn": 1159,
+        "fp": 65,
+        "fn": 20,
+        "tp": 556
+      },
+      "inference_ms": 0.4481,
+      "disk_size_kb": 136.88,
+      "memory_kb": 132.09,
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.2552
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.4462
+        },
+        {
+          "fpr": 0.0033,
+          "tpr": 0.5052
+        },
+        {
+          "fpr": 0.0041,
+          "tpr": 0.6094
+        },
+        {
+          "fpr": 0.0057,
+          "tpr": 0.6267
+        },
+        {
+          "fpr": 0.0065,
+          "tpr": 0.7309
+        },
+        {
+          "fpr": 0.0082,
+          "tpr": 0.7344
+        },
+        {
+          "fpr": 0.009,
+          "tpr": 0.7639
+        },
+        {
+          "fpr": 0.0106,
+          "tpr": 0.7674
+        },
+        {
+          "fpr": 0.0114,
+          "tpr": 0.7917
+        },
+        {
+          "fpr": 0.0131,
+          "tpr": 0.8073
+        },
+        {
+          "fpr": 0.0139,
+          "tpr": 0.8264
+        },
+        {
+          "fpr": 0.0155,
+          "tpr": 0.8316
+        },
+        {
+          "fpr": 0.0163,
+          "tpr": 0.8559
+        },
+        {
+          "fpr": 0.018,
+          "tpr": 0.8576
+        },
+        {
+          "fpr": 0.0188,
+          "tpr": 0.8663
+        },
+        {
+          "fpr": 0.0204,
+          "tpr": 0.875
+        },
+        {
+          "fpr": 0.0212,
+          "tpr": 0.8958
+        },
+        {
+          "fpr": 0.0245,
+          "tpr": 0.8976
+        },
+        {
+          "fpr": 0.0253,
+          "tpr": 0.9115
+        },
+        {
+          "fpr": 0.027,
+          "tpr": 0.9184
+        },
+        {
+          "fpr": 0.0278,
+          "tpr": 0.9288
+        },
+        {
+          "fpr": 0.0294,
+          "tpr": 0.9375
+        },
+        {
+          "fpr": 0.0302,
+          "tpr": 0.9444
+        },
+        {
+          "fpr": 0.0327,
+          "tpr": 0.9497
+        },
+        {
+          "fpr": 0.0335,
+          "tpr": 0.9549
+        },
+        {
+          "fpr": 0.0433,
+          "tpr": 0.9566
+        },
+        {
+          "fpr": 0.049,
+          "tpr": 0.9635
+        },
+        {
+          "fpr": 0.0531,
+          "tpr": 0.9653
+        },
+        {
+          "fpr": 0.0539,
+          "tpr": 0.9705
+        },
+        {
+          "fpr": 0.0605,
+          "tpr": 0.9757
+        },
+        {
+          "fpr": 0.0654,
+          "tpr": 0.9809
+        },
+        {
+          "fpr": 0.094,
+          "tpr": 0.9826
+        },
+        {
+          "fpr": 0.0948,
+          "tpr": 0.9878
+        },
+        {
+          "fpr": 0.1029,
+          "tpr": 0.9896
+        },
+        {
+          "fpr": 0.1095,
+          "tpr": 0.9931
+        },
+        {
+          "fpr": 0.1593,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 0.1781,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "test_samples": 1800
+    },
+    {
+      "key": "pi_attention",
+      "platform": "pi",
+      "platform_label": "Raspberry Pi",
+      "model_type": "attention",
+      "model_name": "Self-Attention",
+      "in_features": 20,
+      "num_params": 5761,
+      "accuracy": 84.39,
+      "precision": 88.92,
+      "recall": 58.51,
+      "f1_score": 70.58,
+      "roc_auc": 90.44,
+      "confusion_matrix": {
+        "tn": 1182,
+        "fp": 42,
+        "fn": 239,
+        "tp": 337
+      },
+      "inference_ms": 0.549,
+      "disk_size_kb": 29.85,
+      "memory_kb": 26.31,
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0033,
+          "tpr": 0.3837
+        },
+        {
+          "fpr": 0.0074,
+          "tpr": 0.4948
+        },
+        {
+          "fpr": 0.0204,
+          "tpr": 0.5052
+        },
+        {
+          "fpr": 0.0286,
+          "tpr": 0.5295
+        },
+        {
+          "fpr": 0.0335,
+          "tpr": 0.5781
+        },
+        {
+          "fpr": 0.0392,
+          "tpr": 0.6163
+        },
+        {
+          "fpr": 0.0449,
+          "tpr": 0.651
+        },
+        {
+          "fpr": 0.0515,
+          "tpr": 0.6771
+        },
+        {
+          "fpr": 0.0564,
+          "tpr": 0.6962
+        },
+        {
+          "fpr": 0.0662,
+          "tpr": 0.7257
+        },
+        {
+          "fpr": 0.0719,
+          "tpr": 0.7552
+        },
+        {
+          "fpr": 0.085,
+          "tpr": 0.7795
+        },
+        {
+          "fpr": 0.0956,
+          "tpr": 0.7882
+        },
+        {
+          "fpr": 0.1062,
+          "tpr": 0.8038
+        },
+        {
+          "fpr": 0.1258,
+          "tpr": 0.8125
+        },
+        {
+          "fpr": 0.1413,
+          "tpr": 0.8229
+        },
+        {
+          "fpr": 0.1544,
+          "tpr": 0.8368
+        },
+        {
+          "fpr": 0.1773,
+          "tpr": 0.8507
+        },
+        {
+          "fpr": 0.2059,
+          "tpr": 0.8628
+        },
+        {
+          "fpr": 0.2312,
+          "tpr": 0.8733
+        },
+        {
+          "fpr": 0.29,
+          "tpr": 0.8819
+        },
+        {
+          "fpr": 0.3227,
+          "tpr": 0.8941
+        },
+        {
+          "fpr": 0.3538,
+          "tpr": 0.9028
+        },
+        {
+          "fpr": 0.3979,
+          "tpr": 0.9132
+        },
+        {
+          "fpr": 0.4583,
+          "tpr": 0.9236
+        },
+        {
+          "fpr": 0.4967,
+          "tpr": 0.9358
+        },
+        {
+          "fpr": 0.5654,
+          "tpr": 0.9444
+        },
+        {
+          "fpr": 0.6283,
+          "tpr": 0.9549
+        },
+        {
+          "fpr": 0.6944,
+          "tpr": 0.9635
+        },
+        {
+          "fpr": 0.7206,
+          "tpr": 0.9757
+        },
+        {
+          "fpr": 0.8472,
+          "tpr": 0.9878
+        },
+        {
+          "fpr": 0.9387,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "test_samples": 1800
+    }
+  ],
+  "missing": [],
+  "analysis": {
+    "linux_winner": {
+      "key": "linux_mlp",
+      "platform": "linux",
+      "platform_label": "Linux Server",
+      "model_type": "mlp",
+      "model_name": "MLP",
+      "in_features": 46,
+      "num_params": 14721,
+      "accuracy": 99.0,
+      "precision": 97.13,
+      "recall": 99.83,
+      "f1_score": 98.46,
+      "roc_auc": 99.98,
+      "confusion_matrix": {
+        "tn": 1207,
+        "fp": 17,
+        "fn": 1,
+        "tp": 575
+      },
+      "inference_ms": 0.3735,
+      "disk_size_kb": 65.24,
+      "memory_kb": 60.67,
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.0017
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.1007
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.1042
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.6701
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.6736
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.8976
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.8976
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.9653
+        },
+        {
+          "fpr": 0.0025,
+          "tpr": 0.9653
+        },
+        {
+          "fpr": 0.0025,
+          "tpr": 0.9896
+        },
+        {
+          "fpr": 0.0057,
+          "tpr": 0.9896
+        },
+        {
+          "fpr": 0.0057,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 0.0098,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 0.0098,
+          "tpr": 0.9965
+        },
+        {
+          "fpr": 0.0123,
+          "tpr": 0.9965
+        },
+        {
+          "fpr": 0.0123,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 0.018,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 0.018,
+          "tpr": 1.0
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "test_samples": 1800
+    },
+    "pi_winner": {
+      "key": "pi_mlp",
+      "platform": "pi",
+      "platform_label": "Raspberry Pi",
+      "model_type": "mlp",
+      "model_name": "MLP",
+      "in_features": 20,
+      "num_params": 39169,
+      "accuracy": 98.17,
+      "precision": 94.88,
+      "recall": 99.65,
+      "f1_score": 97.21,
+      "roc_auc": 99.89,
+      "confusion_matrix": {
+        "tn": 1193,
+        "fp": 31,
+        "fn": 2,
+        "tp": 574
+      },
+      "inference_ms": 0.2025,
+      "disk_size_kb": 161.28,
+      "memory_kb": 157.67,
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.0017
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.0295
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.033
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.7674
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.7674
+        },
+        {
+          "fpr": 0.0008,
+          "tpr": 0.7726
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.7726
+        },
+        {
+          "fpr": 0.0016,
+          "tpr": 0.8542
+        },
+        {
+          "fpr": 0.0025,
+          "tpr": 0.8542
+        },
+        {
+          "fpr": 0.0025,
+          "tpr": 0.8681
+        },
+        {
+          "fpr": 0.0033,
+          "tpr": 0.8681
+        },
+        {
+          "fpr": 0.0033,
+          "tpr": 0.8872
+        },
+        {
+          "fpr": 0.0041,
+          "tpr": 0.8872
+        },
+        {
+          "fpr": 0.0041,
+          "tpr": 0.9184
+        },
+        {
+          "fpr": 0.0057,
+          "tpr": 0.9184
+        },
+        {
+          "fpr": 0.0057,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.0065,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.0065,
+          "tpr": 0.9497
+        },
+        {
+          "fpr": 0.0074,
+          "tpr": 0.9497
+        },
+        {
+          "fpr": 0.0074,
+          "tpr": 0.9618
+        },
+        {
+          "fpr": 0.0082,
+          "tpr": 0.9618
+        },
+        {
+          "fpr": 0.0082,
+          "tpr": 0.9809
+        },
+        {
+          "fpr": 0.0106,
+          "tpr": 0.9809
+        },
+        {
+          "fpr": 0.0106,
+          "tpr": 0.9826
+        },
+        {
+          "fpr": 0.0131,
+          "tpr": 0.9826
+        },
+        {
+          "fpr": 0.0131,
+          "tpr": 0.9861
+        },
+        {
+          "fpr": 0.0139,
+          "tpr": 0.9861
+        },
+        {
+          "fpr": 0.0139,
+          "tpr": 0.9878
+        },
+        {
+          "fpr": 0.0163,
+          "tpr": 0.9878
+        },
+        {
+          "fpr": 0.0163,
+          "tpr": 0.9913
+        },
+        {
+          "fpr": 0.0172,
+          "tpr": 0.9913
+        },
+        {
+          "fpr": 0.0172,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 0.0188,
+          "tpr": 0.9948
+        },
+        {
+          "fpr": 0.0188,
+          "tpr": 0.9965
+        },
+        {
+          "fpr": 0.0261,
+          "tpr": 0.9965
+        },
+        {
+          "fpr": 0.0261,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 0.0327,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 0.0327,
+          "tpr": 1.0
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "test_samples": 1800
+    },
+    "bullets": [
+      "Best on Linux Server: MLP achieved 98.46% F1-score and 99.98% ROC-AUC at 0.3735 ms/sample using 46 rich bidirectional/IAT features.",
+      "Best on Raspberry Pi: MLP delivered 97.21% F1-score with only 0.2025 ms/sample latency and 161.28 KB disk footprint on 20 lightweight O(1) features.",
+      "Speed vs Accuracy Trade-off: Raspberry Pi MLP is the fastest (0.2025 ms/sample), whereas Linux Server MLP leads in detection quality (98.46% F1 / 99.98% ROC-AUC).",
+      "Self-Attention vs MLP Overhead: Transformer Self-Attention averages 0.559 ms/sample due to O(F^2) pairwise attention over feature tokens compared to 0.288 ms/sample for MLP\u2014justified on Linux Server, heavier on ARM edge CPUs.",
+      "Platform Feature Budget Impact: Linux Server models average 92.52% F1 vs 86.9% F1 on Raspberry Pi, quantifying the cost of dropping IAT dispersion and backward length variance on constrained edge hardware.",
+      "Footprint Summary: Smallest checkpoint is Raspberry Pi Self-Attention at 29.85 KB, making it well suited for edge SD-card storage and tight RAM budgets."
+    ]
+  }
+}
